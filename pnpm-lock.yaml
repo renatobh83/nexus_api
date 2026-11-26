@@ -56,8 +56,8 @@ importers:
         specifier: ^7.9.1
         version: 7.9.1(prisma@7.9.1(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(typescript@7.0.2)
       '@wppconnect-team/wppconnect':
-        specifier: ^2.4.6
-        version: 2.4.6(@types/node@26.6.6)(puppeteer-core@25.17.0(yauzl@2.10.0))(yauzl@2.10.0)
+        specifier: ^2.4.7
+        version: 2.4.7(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -747,8 +747,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@puppeteer/browsers@3.2.7':
-    resolution: {integrity: sha512-B3C/v8OEEaJYcN1IzzgbPmt+GbFANr4Mf/NrqNuGk/dIchrv6quNqxgT+A6qE0Ge0MN95NjKUddcR1JMpYRMWA==}
+  '@puppeteer/browsers@3.3.0':
+    resolution: {integrity: sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -1120,15 +1120,15 @@ packages:
   '@visx/vendor@4.0.0-alpha.0':
     resolution: {integrity: sha512-6I+MuqXBcv9jnlcVowHoHKSdk9gXTWkHLKyqBwRWg7LY6A3Ei8SHfubpqGV5rBUSppxMq2RszPJUS6w+H0YgmQ==}
 
-  '@wppconnect-team/wppconnect@2.4.6':
-    resolution: {integrity: sha512-1MNfFMmGceiMr+/Fer79vmutXCpBJXHFWuYE2fBvTSj5dbGEtFCtJdUgFbeaeh84E8IWDot5OUmHUkoVxB23yQ==}
+  '@wppconnect-team/wppconnect@2.4.7':
+    resolution: {integrity: sha512-LZvDGoyCo6b4LnT9l5iWpVvx8zUzj/1rgBfW2BKWltC+TN4eZduEVCPm+5EckZS+QFPzUZf5EeFU1D0Zl5Pd4Q==}
 
-  '@wppconnect/wa-js@4.8.2':
-    resolution: {integrity: sha512-3xMNZt/rCrJKZBmfD428LsaGakYGvq4vNmH+AzKM2uf7x3/XL4tpyqKO/MtB7NFQmh8UlL957tGOu3i5iMOQqw==}
+  '@wppconnect/wa-js@4.8.5':
+    resolution: {integrity: sha512-donWclArStdlreJGo0fbtlILwBeI9H7PIwFBsa//g9zh1KIn/rUQuHQPYW9aghorkQVSevn69imrFjprLUOmGg==}
     engines: {whatsapp-web: '>=2.3000.1038792969-alpha'}
 
-  '@wppconnect/wa-version@1.5.5216':
-    resolution: {integrity: sha512-VmTzSjwtTAfJil3aDyyfMW/ERGlFMnMyeEQaiayladxLSbgj1bVJQ46OOuE1zrF1ULK3sFUlYb3DTJKHukNStg==}
+  '@wppconnect/wa-version@1.5.5248':
+    resolution: {integrity: sha512-JCsjGIqH8XYRm2KS/SJINEwPqnZdLcjqHCbz2qGzD6g3tS0gbT8yz06fqtwPMaJI7xItlXKH6jyjqzh4gX2A/Q==}
 
   abstract-logging@2.0.1:
     resolution: {integrity: sha512-2BjRTZxTPvheOvGbBslFSYOUkr+SjPtOnrLP33f+VIWLzezQpZcqVg7ja3L4dBXmzzgwT+a029jRx5PCi3JuiA==}
@@ -1555,8 +1555,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  devtools-protocol@0.0.1717327:
-    resolution: {integrity: sha512-3RDLDzyvv8XAYf1L+TL1og0EEk0eOW1Jn0yi88uG6Bj8fUKO1ZKfgNtwbJkqf5SWdPDS4VGEPxwdUWz78V6Xcg==}
+  devtools-protocol@0.0.1724436:
+    resolution: {integrity: sha512-GcO1782pvzpmY4pQO1zjr8WZ95Wv8GodOs0v5J9QWwLGulTzfYIYECEd9iUsnqJmcehu+VMKxZquvjY8T2jhAA==}
 
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
@@ -2459,8 +2459,8 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  puppeteer-core@25.17.0:
-    resolution: {integrity: sha512-YAgBitkd+K9gxRt+wzBAFTTkGjkC8aC2o4OxofsU8JUy2nnK/RflTCJ9bRCvCMNbq9TPhqFk4Phz98otN9FrGg==}
+  puppeteer-core@25.19.0:
+    resolution: {integrity: sha512-F4pw8kpSczJS3TCHBw7/qskDxv4cMj09oOv7BwhHGYOerxLF1Sk2t4tpWlLvy6Vx/mM6TuqkDj4j0j3PRN1FiA==}
     engines: {node: '>=22.12.0'}
 
   puppeteer-extra-plugin-stealth@2.11.2:
@@ -2526,8 +2526,8 @@ packages:
       puppeteer-core:
         optional: true
 
-  puppeteer@25.17.0:
-    resolution: {integrity: sha512-J+OQNlI7I6ZjHhF6Q8M+LgiUGldF7meer5EqMJBZMHgnFN3zcehOhpz/x0bYDEEvbEiXzKzmqSRP3QT+5accjQ==}
+  puppeteer@25.19.0:
+    resolution: {integrity: sha512-38yJg6bAi6TOfQr/UTKllIVfm5zMWxBzURETCF3mzSylKQr9yUMyLz7YMl2yJCgfkJfhRl+j0qeKtm++X4J68w==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -3519,7 +3519,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@puppeteer/browsers@3.2.7(yauzl@2.10.0)':
+  '@puppeteer/browsers@3.3.0(yauzl@2.10.0)':
     dependencies:
       modern-tar: 0.8.6
       yargs: 18.2.0
@@ -3858,10 +3858,10 @@ snapshots:
       d3-time-format: 4.1.0
       internmap: 2.0.3
 
-  '@wppconnect-team/wppconnect@2.4.6(@types/node@26.6.6)(puppeteer-core@25.17.0(yauzl@2.10.0))(yauzl@2.10.0)':
+  '@wppconnect-team/wppconnect@2.4.7(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)':
     dependencies:
-      '@wppconnect/wa-js': 4.8.2
-      '@wppconnect/wa-version': 1.5.5216
+      '@wppconnect/wa-js': 4.8.5
+      '@wppconnect/wa-version': 1.5.5248
       atob: 2.1.2
       axios: 1.21.1
       boxen: 5.1.2
@@ -3873,11 +3873,11 @@ snapshots:
       logform: 2.7.0
       lookpath: 1.2.3
       mime-types: 3.0.2
-      puppeteer: 25.17.0(yauzl@2.10.0)
-      puppeteer-extra: 3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))
-      puppeteer-extra-plugin-stealth: 2.11.2(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
-      puppeteer-extra-plugin-user-data-dir: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
-      puppeteer-extra-plugin-user-preferences: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
+      puppeteer: 25.19.0(yauzl@2.10.0)
+      puppeteer-extra: 3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))
+      puppeteer-extra-plugin-stealth: 2.11.2(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin-user-data-dir: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin-user-preferences: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
       qrcode-terminal: 0.12.0
       reflect-metadata: 0.2.2
       rimraf: 3.0.2
@@ -3903,9 +3903,9 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wppconnect/wa-js@4.8.2': {}
+  '@wppconnect/wa-js@4.8.5': {}
 
-  '@wppconnect/wa-version@1.5.5216':
+  '@wppconnect/wa-version@1.5.5248':
     dependencies:
       node-fetch: 2.7.0
       semver: 7.8.6
@@ -4125,9 +4125,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1717327):
+  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1724436):
     dependencies:
-      devtools-protocol: 0.0.1717327
+      devtools-protocol: 0.0.1724436
       mitt: 3.0.1
       zod: 4.6.7
 
@@ -4308,7 +4308,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  devtools-protocol@0.0.1717327: {}
+  devtools-protocol@0.0.1724436: {}
 
   dotenv@17.4.2: {}
 
@@ -5255,11 +5255,11 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  puppeteer-core@25.17.0(yauzl@2.10.0):
+  puppeteer-core@25.19.0(yauzl@2.10.0):
     dependencies:
-      '@puppeteer/browsers': 3.2.7(yauzl@2.10.0)
-      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1717327)
-      devtools-protocol: 0.0.1717327
+      '@puppeteer/browsers': 3.3.0(yauzl@2.10.0)
+      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
+      devtools-protocol: 0.0.1724436
       typed-query-selector: 2.12.4
       webdriver-bidi-protocol: 1.0.2
       ws: 8.21.3
@@ -5269,66 +5269,66 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  puppeteer-extra-plugin-stealth@2.11.2(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))):
+  puppeteer-extra-plugin-stealth@2.11.2(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))):
     dependencies:
       debug: 4.4.3
-      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
-      puppeteer-extra-plugin-user-preferences: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin-user-preferences: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
     optionalDependencies:
-      puppeteer-extra: 3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))
+      puppeteer-extra: 3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))
     transitivePeerDependencies:
       - supports-color
 
-  puppeteer-extra-plugin-user-data-dir@2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))):
+  puppeteer-extra-plugin-user-data-dir@2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))):
     dependencies:
       debug: 4.4.3
       fs-extra: 10.1.0
-      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
       rimraf: 3.0.2
     optionalDependencies:
-      puppeteer-extra: 3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))
+      puppeteer-extra: 3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))
     transitivePeerDependencies:
       - supports-color
 
-  puppeteer-extra-plugin-user-preferences@2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))):
+  puppeteer-extra-plugin-user-preferences@2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))):
     dependencies:
       debug: 4.4.3
       deepmerge: 4.3.1
-      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
-      puppeteer-extra-plugin-user-data-dir: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin: 3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
+      puppeteer-extra-plugin-user-data-dir: 2.4.1(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)))
     optionalDependencies:
-      puppeteer-extra: 3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))
+      puppeteer-extra: 3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))
     transitivePeerDependencies:
       - supports-color
 
-  puppeteer-extra-plugin@3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))):
+  puppeteer-extra-plugin@3.2.3(puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))):
     dependencies:
       '@types/debug': 4.1.13
       debug: 4.4.3
       merge-deep: 3.0.3
     optionalDependencies:
-      puppeteer-extra: 3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0))
+      puppeteer-extra: 3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0))
     transitivePeerDependencies:
       - supports-color
 
-  puppeteer-extra@3.3.6(puppeteer-core@25.17.0(yauzl@2.10.0))(puppeteer@25.17.0(yauzl@2.10.0)):
+  puppeteer-extra@3.3.6(puppeteer-core@25.19.0(yauzl@2.10.0))(puppeteer@25.19.0(yauzl@2.10.0)):
     dependencies:
       '@types/debug': 4.1.13
       debug: 4.4.3
       deepmerge: 4.3.1
     optionalDependencies:
-      puppeteer: 25.17.0(yauzl@2.10.0)
-      puppeteer-core: 25.17.0(yauzl@2.10.0)
+      puppeteer: 25.19.0(yauzl@2.10.0)
+      puppeteer-core: 25.19.0(yauzl@2.10.0)
     transitivePeerDependencies:
       - supports-color
 
-  puppeteer@25.17.0(yauzl@2.10.0):
+  puppeteer@25.19.0(yauzl@2.10.0):
     dependencies:
-      '@puppeteer/browsers': 3.2.7(yauzl@2.10.0)
-      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1717327)
-      devtools-protocol: 0.0.1717327
+      '@puppeteer/browsers': 3.3.0(yauzl@2.10.0)
+      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
+      devtools-protocol: 0.0.1724436
       lilconfig: 3.1.5
-      puppeteer-core: 25.17.0(yauzl@2.10.0)
+      puppeteer-core: 25.19.0(yauzl@2.10.0)
       typed-query-selector: 2.12.4
     transitivePeerDependencies:
       - bufferutil
