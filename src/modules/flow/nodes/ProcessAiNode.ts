@@ -137,7 +137,14 @@ export const ProcessAiNode = {
       content: (promptAgent?.content || "default")
         .replace("{{nome_completo}}", context.nome_completo ?? "")
         .replace("{{lista_laudos}}", listaLaudosTexto)
-        .replace("{{lista_agendamentos}}", listaAgedamentosTexto),
+        .replace("{{lista_agendamentos}}", listaAgedamentosTexto)
+        .replace("{{opcoes_plano}}", context.opcoesPlanoTexto ?? "")
+        .replace(
+          "{{orientacao_plano}}",
+          context.orientacao_plano ||
+            "Nenhuma orientação específica informada para este plano.",
+        )
+        .replace("{{exames_candidatos}}", context.examesCandidatosTexto ?? ""),
     };
 
     const messages = [
