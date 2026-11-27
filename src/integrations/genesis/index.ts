@@ -1,6 +1,5 @@
 import { schedulingApi } from "./services/scheduling_api/index.js";
 
-
 export const checkBot = async (input: any, config: any) => {
   const { contatos } = input;
   const payload = ProcessBodyData(contatos[0].notificacao);

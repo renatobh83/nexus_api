@@ -76,8 +76,8 @@ function extractRawResponse(input: ICheckTicketInput): string | number {
 }
 // ─── Services ─────────────────────────────────────────────────────────────────
 
-const integracaoService = new IntegracaoService();
 export const checkIntegration = async (input: ICheckIntegration) => {
+  const integracaoService = new IntegracaoService();
   try {
     const config = await integracaoService.getIntegrationConfig(
       input.integrationName,

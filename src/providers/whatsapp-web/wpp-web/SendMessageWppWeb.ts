@@ -3,8 +3,6 @@ import { Ticket } from "@prisma/client";
 import { TicketService } from "../../../modules/tickets/tickets.service.js";
 import { getWbot } from "./Wpp-web.js";
 
-const ticketService = new TicketService();
-
 type MediaFile = {
   filename: string;
   mimetype: string;
@@ -15,6 +13,7 @@ export const SendMessageWppWeb = async (
   ticket: Ticket,
   hasMedia: boolean | MediaFile,
 ) => {
+  const ticketService = new TicketService();
   const wbot = getWbot(ticket.channelId);
 
   if (typeof hasMedia !== "boolean") {

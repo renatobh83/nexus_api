@@ -1,5 +1,6 @@
-import { SessaoPacienteService } from "../../../../integrations/genesis/services/autoatendimento/SessaoPacienteService.js";
 import { buscarHorariosAPI } from "../../../../integrations/genesis/services/autoatendimento/index.js";
+import { SessaoPacienteService } from "../../../../integrations/genesis/services/autoatendimento/SessaoPacienteService.js";
+
 import { montarJsExameBase64 } from "./montarJsExameBase64.js";
 
 const MAPA_DIAS_SEMANA: Record<string, string> = {

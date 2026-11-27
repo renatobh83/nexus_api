@@ -16,13 +16,12 @@ import { buildPublicMediaUrl, getMediaBaseUrl } from "../../../config/media.js";
 import { PUBLIC_DIR } from "../../../config/env.js";
 import { saveBufferedImage } from "../../../utils/saveFile.js";
 
-const ticketService = new TicketService();
-
 export const SendMessageChatClient = async (
   messageData: any,
   ticket: Ticket,
   hasMedia: any,
 ) => {
+  const ticketService = new TicketService();
   let link = "";
   const chatNamespace = getChatWebNamespace();
   const socket = chatNamespace.sockets.get(ticket.socketId!);

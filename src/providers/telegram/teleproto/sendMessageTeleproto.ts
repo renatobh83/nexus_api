@@ -6,13 +6,12 @@ import * as mime from "mime-types"; // Importa a biblioteca mime-types
 import { TicketService } from "../../../modules/tickets/tickets.service.js";
 import { AuxiTbot } from "./teleprotoListener.js";
 
-const ticketService = new TicketService();
-
 export const SendMessageTeleproto = async (
   body: string,
   ticket: Ticket,
   hasMedia: any,
 ) => {
+  const ticketService = new TicketService();
   const tbot = getTbot(ticket.channelId);
 
   if (typeof hasMedia !== "boolean") {
@@ -41,11 +40,10 @@ export const SendMessageTeleproto = async (
     return result;
   } else {
     try {
-      const result = await tbot.sendMessage(ticket.contato, { message: body })
+      const result = await tbot.sendMessage(ticket.contato, { message: body });
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-    
 
     await ticketService.updateTicket(ticket.id, {
       lastMessage: body.length > 255 ? body.slice(0, 252) + "..." : body,

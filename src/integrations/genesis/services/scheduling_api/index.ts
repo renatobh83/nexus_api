@@ -6,8 +6,6 @@ import {
 
 import { removeNinthDigit } from "../../../../utils/removeNinthDigit.js";
 
-const service = new IntegracaoService();
-
 enum STATUS_CONFIRMACAO {
   RESPONDIDO = "RESPONDIDO",
   CONFIRMADO = "CONFIRMADO",
@@ -87,6 +85,7 @@ const sendConfirmationMessage = async (
 
 // 4. schedulingApi orquestra tudo
 export const schedulingApi = async (input: any, content: any, config: any) => {
+  const service = new IntegracaoService();
   const { channelId, integrationName, ...restInput } = input;
   const wbot = getWbot(channelId);
 
