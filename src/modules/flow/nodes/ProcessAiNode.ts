@@ -1,4 +1,5 @@
 import { FlowsService } from "../flow.service.js";
+import { formatarDataBR } from "../processadores/apiAutoatendimento/buscarHorarios.js";
 import {
   getAiRequestTimeoutMs,
   getRequiredAiApiKey,
@@ -181,6 +182,7 @@ export const ProcessAiNode = {
           "{{unidades_disponiveis}}",
           context.unidadesDisponiveisTexto ?? "",
         )
+        .replaceAll("{{data_hoje}}", formatarDataBR(new Date()))
         .replaceAll("{{periodo_atual}}", periodoAtual)
         .replaceAll("{{horarios_disponiveis}}", horariosDisponiveis),
     };

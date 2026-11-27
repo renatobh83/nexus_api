@@ -1,5 +1,5 @@
 import { SessaoPacienteService } from "../../../../integrations/genesis/services/autoatendimento/SessaoPacienteService.js";
-import { buscarHorariosAPI } from "../../../../integrations/genesis/services/autoatendimento/index.js"; // ajuste ao nome real da sua função
+import { buscarHorariosAPI } from "../../../../integrations/genesis/services/autoatendimento/index.js";
 import { montarJsExameBase64 } from "./montarJsExameBase64.js";
 
 const MAPA_DIAS_SEMANA: Record<string, string> = {
@@ -12,7 +12,7 @@ const MAPA_DIAS_SEMANA: Record<string, string> = {
   sat: "Sábado",
 };
 
-function formatarDataBR(date: Date): string {
+export function formatarDataBR(date: Date): string {
   const dia = String(date.getDate()).padStart(2, "0");
   const mes = String(date.getMonth() + 1).padStart(2, "0");
   const ano = date.getFullYear();
@@ -39,7 +39,7 @@ function adicionarDiasBR(dataBaseBR: string, dias: number): string {
   return formatarDataBR(copia);
 }
 
-function processarHorarios(retornoApi: any[]) {
+function processarHorarios(retornoApi: any[], dataInicioFallback?: string) {
   const lista = Array.isArray(retornoApi) ? retornoApi : [];
 
   const disponiveis = lista
@@ -91,7 +91,7 @@ function processarHorarios(retornoApi: any[]) {
     .map((i: any) => String(i?.dia ?? "").trim())
     .filter(Boolean);
 
-  const periodoInicio = datasConsultadas[0] ?? null;
+  const periodoInicio = datasConsultadas[0] ?? (dataInicioFallback || null);
   const periodoFim =
     datasConsultadas[datasConsultadas.length - 1] ??
     (periodoInicio ? adicionarDiasBR(periodoInicio, 6) : null);
@@ -120,7 +120,8 @@ export async function buscarHorarios(context: any) {
     };
   }
 
-  const dadosPeriodo = context.dados_horarios ?? {};
+  const dadosPeriodo =
+    context.dados_horarios_disponiveis ?? context.dados_horarios ?? {};
   const inicioAtual =
     context.periodoHorariosInicio ?? formatarDataBR(new Date());
 
@@ -131,7 +132,7 @@ export async function buscarHorarios(context: any) {
       dadosPeriodo.data_referencia &&
       parseDataBR(dadosPeriodo.data_referencia)
     ) {
-      dtData = dadosPeriodo.data_referencia;
+      dtData = dadosPeriodo.data_referencia.trim();
     } else {
       dtData = adicionarDiasBR(inicioAtual, 7);
     }
@@ -142,12 +143,15 @@ export async function buscarHorarios(context: any) {
   const exames = Array.isArray(context.examesSelecionados)
     ? context.examesSelecionados
     : [];
+
   const jsExameBase64 = montarJsExameBase64({
     exames,
     cd_plano: plano?.cd_plano ?? 0,
+    cd_subplano: plano?.cd_subplano ?? 0,
     cd_empresa: unidade?.cd_empresa ?? 0,
     medicosSelecionados: context.medicosSelecionados ?? {},
   });
+
   const payload = {
     cd_horario: null,
     cd_atendimento: 0,
@@ -159,23 +163,30 @@ export async function buscarHorarios(context: any) {
     dt_hora: dadosPeriodo.dt_hora || "07:00",
     dt_hora_fim: dadosPeriodo.dt_hora_fim || "18:00",
     sn_consulta: false,
-    sl_exame: exames,
     js_exame: jsExameBase64,
     cd_plano_particular: Number(unidade?.cd_plano_particular ?? 0),
   };
 
   const retornoApi = await buscarHorariosAPI(payload);
-  const processado = processarHorarios(retornoApi);
+  const processado = processarHorarios(retornoApi, dtData);
+
+  const dadosPeriodoLimpos = {
+    ...dadosPeriodo,
+    buscar_outro_periodo: false,
+    data_referencia: null,
+  };
 
   return {
     ...context,
-    periodoHorariosInicio: dtData,
+    periodoHorariosInicio: processado.periodoInicio ?? dtData,
     periodoHorariosFim: processado.periodoFim,
     periodoHorariosTexto: processado.periodoTexto,
     horariosDisponiveis: processado.disponiveis,
     horariosDisponiveisTexto: processado.textoFormatado,
     horariosStatus:
       processado.disponiveis.length > 0 ? "disponiveis" : "sem_horarios",
+    dados_horarios_disponiveis: dadosPeriodoLimpos,
+    dados_horarios: dadosPeriodoLimpos,
     route: "output_1",
   };
 }
