@@ -100,6 +100,7 @@ export const checkIntegration = async (input: ICheckIntegration) => {
 const SCHEDULING_INTEGRATION_SOURCE = "scheduling_api";
 
 export const checkTicketIntegration = async (input: any) => {
+  const integracaoService = new IntegracaoService();
   const ticket = await integracaoService.findTicketIntegrationn(
     input.chatId,
     SCHEDULING_INTEGRATION_SOURCE,
