@@ -132,6 +132,34 @@ export const ProcessAiNode = {
       ? formatarListaAgendamento(context.listaAgendamentos)
       : "Nenhum agendamento disponível no momento.";
 
+    const temRawHorarios =
+      Array.isArray(context.retornoHorariosRaw) &&
+      context.retornoHorariosRaw.length > 0;
+    const processadoHorarios =
+      typeof context.horariosDisponiveisTexto === "string"
+        ? {
+            textoFormatado: context.horariosDisponiveisTexto,
+            periodoTexto: context.periodoHorariosTexto ?? "",
+          }
+        : temRawHorarios
+          ? (context.retornoHorariosRaw ?? {
+              textoFormatado: "",
+              periodoTexto: "",
+            })
+          : {
+              textoFormatado: "",
+              periodoTexto: "",
+            };
+    const periodoAtual =
+      context.periodoHorariosTexto ||
+      processadoHorarios?.periodoTexto ||
+      (context.periodoHorariosInicio && context.periodoHorariosFim
+        ? `${context.periodoHorariosInicio} a ${context.periodoHorariosFim}`
+        : context.periodoHorariosInicio || "");
+
+    const horariosDisponiveis =
+      processadoHorarios?.textoFormatado ||
+      "Nenhuma disponibilidade encontrada neste período de 7 dias.";
     const systemMessage = {
       role: "system",
       content: (promptAgent?.content || "default")
@@ -152,7 +180,9 @@ export const ProcessAiNode = {
         .replace(
           "{{unidades_disponiveis}}",
           context.unidadesDisponiveisTexto ?? "",
-        ),
+        )
+        .replaceAll("{{periodo_atual}}", periodoAtual)
+        .replaceAll("{{horarios_disponiveis}}", horariosDisponiveis),
     };
 
     const messages = [

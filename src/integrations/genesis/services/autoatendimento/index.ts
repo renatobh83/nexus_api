@@ -16,6 +16,7 @@ import {
 import { buscarExamesAPI as _buscarExamesAPI } from "./buscarExamesAPI.js";
 import { buscarPrecoExameAPI as _buscarPrecoExameAPI } from "./buscarPrecoExameAPI.js";
 import { buscarEmpresaAPI as _buscarEmpresaAPI } from "./buscarEmpresaAPI.js";
+import { buscarHorariosAPI as _buscarHorariosAPI } from "./buscarHorarios.js";
 // ─── INICIALIZAÇÃO ASSÍNCRONA ───
 let client: any = null;
 let integracao: any = null;
@@ -102,7 +103,7 @@ export const buscarEmpresaAPI = async (document: any) => {
   return _buscarEmpresaAPI(client, document);
 };
 
-export const buscarHorariosAPI = async (document: any) => {
+export const buscarHorariosAPI = async (document: Record<string, any>) => {
   const client = await getClient();
-  return client;
+  return _buscarHorariosAPI(client, document);
 };
