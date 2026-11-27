@@ -140,6 +140,10 @@ export const ProcessAiNode = {
         .replace("{{lista_agendamentos}}", listaAgedamentosTexto)
         .replace("{{opcoes_plano}}", context.opcoesPlanoTexto ?? "")
         .replace(
+          "{{plano_confirmado}}",
+          context.planoSelecionado?.ds_plano ?? "",
+        )
+        .replace(
           "{{orientacao_plano}}",
           context.orientacao_plano ||
             "Nenhuma orientação específica informada para este plano.",
