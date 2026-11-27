@@ -1,5 +1,6 @@
 type ProcessadorHandler = (context: any) => Promise<any>;
 import { baixarEEnviarLaudo } from "./apiAutoatendimento/baixarEEnviarLaudo.js";
+import { buscarEmpresas } from "./apiAutoatendimento/buscarEmpresas.js";
 import { buscarExames } from "./apiAutoatendimento/buscarExames.js";
 import { buscarPlanos } from "./apiAutoatendimento/buscarPlanos.js";
 import { cancelarAgendamento } from "./apiAutoatendimento/cancelarAgendamento.js";
@@ -26,4 +27,5 @@ export const processadores: Record<string, ProcessadorHandler> = {
   buscarPlanos,
   obsPlano,
   buscarExames,
+  buscarEmpresas,
 };

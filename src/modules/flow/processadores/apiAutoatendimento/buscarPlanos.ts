@@ -32,18 +32,8 @@ export async function buscarPlanos(context: any) {
       .trim();
   const modalidade = context.dados_triagem_convenio?.modalidade;
 
-  if (modalidade === "particular") {
-    // Não roda Fuse nem consulta plano; já segue como particular
-    return {
-      ...context,
-      planoStatus: "particular",
-      planoSelecionado: null,
-      opcoesPlano: [],
-      opcoesPlanoTexto: "",
-      route: "output_2",
-    };
-  }
-  const termoOriginal = context.dados_triagem_convenio?.convenio_nome ?? "";
+  const termoOriginal =
+    context.dados_triagem_convenio?.convenio_nome ?? modalidade;
   const termoBusca = normalizarTexto(termoOriginal);
   const data = await buscarPlanosAPI();
   const listaPlanos = Array.isArray(data) ? data : [];

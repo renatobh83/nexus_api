@@ -1,7 +1,37 @@
 import Fuse from "fuse.js";
 
 import { SessaoPacienteService } from "../../../../integrations/genesis/services/autoatendimento/SessaoPacienteService.js";
-import { buscarExamesAPI } from "../../../../integrations/genesis/services/autoatendimento/index.js";
+import {
+  buscarExamesAPI,
+  buscarPrecoExameAPI,
+} from "../../../../integrations/genesis/services/autoatendimento/index.js";
+
+function parseValorParticular(retorno: any): number {
+  const item = Array.isArray(retorno) ? retorno[0] : retorno;
+  const raw = item?.nr_vl_particular;
+  if (raw == null) return 0;
+
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) ? raw : 0;
+  }
+
+  // Trata formatos como "0,00", "1.250,50" ou "150.00"
+  const limpo = String(raw).trim().replace(/\s+/g, "");
+  const normalizado =
+    limpo.includes(",") && limpo.includes(".")
+      ? limpo.replace(/\./g, "").replace(",", ".")
+      : limpo.replace(",", ".");
+
+  const valor = Number(normalizado);
+  return Number.isFinite(valor) ? valor : 0;
+}
+
+function formatarMoedaBR(valor: number): string {
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+}
 
 export async function buscarExames(context: any) {
   const ticketId = context.ticket.id;
@@ -13,6 +43,7 @@ export async function buscarExames(context: any) {
       route: "output_3",
     };
   }
+
   function normalizarTexto(texto = "") {
     return String(texto)
       .normalize("NFD")
@@ -22,6 +53,7 @@ export async function buscarExames(context: any) {
       .replace(/\s+/g, " ")
       .trim();
   }
+
   function normalizarDescricaoBusca(desc = ""): string {
     return normalizarTexto(desc)
       .replace(/\babdominal\b/g, "abdome")
@@ -31,6 +63,7 @@ export async function buscarExames(context: any) {
       .replace(/\btoracica\b/g, "torax")
       .trim();
   }
+
   function expandirTermosModalidade(modNorm = ""): string {
     if (!modNorm) return "";
 
@@ -48,12 +81,15 @@ export async function buscarExames(context: any) {
 
     return mapaExpansao[modNorm] ?? modNorm;
   }
+
   const examesSolicitados = Array.isArray(context.dados_coleta_exames?.exames)
     ? context.dados_coleta_exames.exames
     : [];
-  // const termoBusca = normalizarTexto(termoOriginal);
-  const data = await buscarExamesAPI(context.planoSelecionado.cd_plano);
+
+  const cdPlano = context.planoSelecionado?.cd_plano;
+  const data = await buscarExamesAPI(cdPlano);
   const procedimentosApi = Array.isArray(data) ? data : [];
+
   if (examesSolicitados.length === 0 || procedimentosApi.length === 0) {
     return {
       ...context,
@@ -62,7 +98,7 @@ export async function buscarExames(context: any) {
       examesCandidatosTexto: "",
     };
   }
-  console.log(procedimentosApi);
+
   const procedimentosIndexados = procedimentosApi.map((proc) => ({
     ...proc,
     _buscaDescricao: normalizarDescricaoBusca(proc.ds_procedimento),
@@ -76,7 +112,6 @@ export async function buscarExames(context: any) {
       const modExpandida = expandirTermosModalidade(modNorm);
       const tokensMod = modExpandida.split(" ").filter(Boolean);
 
-      // 1. Filtra candidatos que combinem com a modalidade (seja em ds_modalidade ou no início/texto de ds_procedimento)
       const candidatosModalidade =
         tokensMod.length > 0
           ? procedimentosIndexados.filter((p: any) => {
@@ -101,7 +136,7 @@ export async function buscarExames(context: any) {
           candidatos: [],
         };
       }
-      // 2. Match direto por substring/palavra na descrição normalizada (ex: "abdome" acha "us abdome superior", "us abdome total", "us parede abdominal")
+
       const palavrasChave = descNorm
         .split(" ")
         .filter(
@@ -109,6 +144,7 @@ export async function buscarExames(context: any) {
             w.length >= 3 &&
             !["de", "da", "do", "das", "dos", "com"].includes(w),
         );
+
       const matchesDiretos =
         palavrasChave.length > 0
           ? baseBusca.filter((p: any) =>
@@ -122,13 +158,26 @@ export async function buscarExames(context: any) {
       if (matchesDiretos.length > 0) {
         candidatosFinais = matchesDiretos.slice(0, 8).map((item: any) => {
           const { _buscaDescricao, _buscaModalidade, ...procLimpo } = item;
+          const valorNum =
+            typeof item.vl_particular === "number" ? item.vl_particular : 0;
           return {
             ...procLimpo,
+            cd_procedimento: Number(procLimpo.cd_procedimento),
+            ds_procedimento: String(procLimpo.ds_procedimento ?? "").trim(),
+            cd_modalidade: Number(procLimpo.cd_modalidade ?? 0),
+            ds_modalidade: String(procLimpo.ds_modalidade ?? "").trim(),
+            nr_tempo: String(procLimpo.nr_tempo ?? "00:15:00"),
+            sn_preparo: Boolean(procLimpo.sn_preparo ?? false),
+            nr_valor:
+              procLimpo.nr_valor ??
+              valorNum.toLocaleString("pt-BR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }),
             score: 0,
           };
         });
       } else {
-        // 3. Fallback com Fuse.js usando apenas o termo da descrição (mais flexível)
         const fuse = new Fuse(baseBusca, {
           keys: [
             { name: "_buscaDescricao", weight: 0.8 },
@@ -140,11 +189,25 @@ export async function buscarExames(context: any) {
         });
 
         const matchesFuse = fuse.search(termoBusca);
-        candidatosFinais = matchesFuse.slice(0, 5).map((m) => {
+        candidatosFinais = matchesFuse.slice(0, 5).map((m: any) => {
           const { _buscaDescricao, _buscaModalidade, ...procLimpo } = m.item;
+          const valorNum =
+            typeof m.item.vl_particular === "number" ? m.item.vl_particular : 0;
           return {
             ...procLimpo,
-            score: m.score,
+            cd_procedimento: Number(procLimpo.cd_procedimento),
+            ds_procedimento: String(procLimpo.ds_procedimento ?? "").trim(),
+            cd_modalidade: Number(procLimpo.cd_modalidade ?? 0),
+            ds_modalidade: String(procLimpo.ds_modalidade ?? "").trim(),
+            nr_tempo: String(procLimpo.nr_tempo ?? "00:15:00"),
+            sn_preparo: Boolean(procLimpo.sn_preparo ?? false),
+            nr_valor:
+              procLimpo.nr_valor ??
+              valorNum.toLocaleString("pt-BR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }),
+            score: 0,
           };
         });
       }
@@ -168,6 +231,43 @@ export async function buscarExames(context: any) {
     },
   );
 
+  // Consulta valores para os candidatos com cd_plano e cd_procedimento (com cache na execução)
+  const cacheValores = new Map<string, number>();
+
+  await Promise.all(
+    resultadosPorExame.map(async (grupo: any) => {
+      if (!Array.isArray(grupo.candidatos)) return;
+
+      await Promise.all(
+        grupo.candidatos.map(async (cand: any) => {
+          if (!cdPlano || cand?.cd_procedimento == null) {
+            cand.vl_particular = 0;
+            return;
+          }
+
+          const chave = `${cdPlano}:${cand.cd_procedimento}`;
+          if (cacheValores.has(chave)) {
+            cand.vl_particular = cacheValores.get(chave) ?? 0;
+            return;
+          }
+
+          try {
+            const respValor = await buscarPrecoExameAPI({
+              cdPlano: cdPlano,
+              cdProcedimento: cand.cd_procedimento,
+            });
+            console.log(respValor);
+            const valorNum = parseValorParticular(respValor);
+            cacheValores.set(chave, valorNum);
+            cand.vl_particular = valorNum;
+          } catch {
+            cand.vl_particular = 0;
+          }
+        }),
+      );
+    }),
+  );
+
   const precisaConfirmar = resultadosPorExame.some(
     (r: { status: string }) =>
       r.status === "confirmar_exames" || r.status === "nao_encontrado",
@@ -183,10 +283,21 @@ export async function buscarExames(context: any) {
       }
 
       const linhas = r.candidatos
-        .map(
-          (c: any, i: number) =>
-            `  ${i + 1}. ${c.ds_procedimento}${c.ds_modalidade ? ` (${c.ds_modalidade})` : ""}`,
-        )
+        .map((c: any, i: number) => {
+          const infoExtra = [
+            c.ds_modalidade,
+            c.cd_procedimento != null ? `cód: ${c.cd_procedimento}` : null,
+          ]
+            .filter(Boolean)
+            .join(" | ");
+
+          const sufixoValor =
+            typeof c.vl_particular === "number" && c.vl_particular > 0
+              ? ` - Valor: ${formatarMoedaBR(c.vl_particular)}`
+              : "";
+
+          return `  ${i + 1}. ${c.ds_procedimento}${infoExtra ? ` (${infoExtra})` : ""}${sufixoValor}`;
+        })
         .join("\n");
 
       return `${rotulo}\n${linhas}`;

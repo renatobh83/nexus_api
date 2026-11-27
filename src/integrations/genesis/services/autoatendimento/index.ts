@@ -14,6 +14,8 @@ import {
   obsPlanoSelecionado as _obsPlanoSelecionado,
 } from "./buscarPlanosAPI.js";
 import { buscarExamesAPI as _buscarExamesAPI } from "./buscarExamesAPI.js";
+import { buscarPrecoExameAPI as _buscarPrecoExameAPI } from "./buscarPrecoExameAPI.js";
+import { buscarEmpresaAPI as _buscarEmpresaAPI } from "./buscarEmpresaAPI.js";
 // ─── INICIALIZAÇÃO ASSÍNCRONA ───
 let client: any = null;
 let integracao: any = null;
@@ -89,4 +91,18 @@ export const obsPlanoSelecionado = async (document: any) => {
 export const buscarExamesAPI = async (document: any) => {
   const client = await getClient();
   return _buscarExamesAPI(client, document);
+};
+export const buscarPrecoExameAPI = async (document: any) => {
+  const client = await getClient();
+  return _buscarPrecoExameAPI(client, document);
+};
+
+export const buscarEmpresaAPI = async (document: any) => {
+  const client = await getClient();
+  return _buscarEmpresaAPI(client, document);
+};
+
+export const buscarHorariosAPI = async (document: any) => {
+  const client = await getClient();
+  return client;
 };

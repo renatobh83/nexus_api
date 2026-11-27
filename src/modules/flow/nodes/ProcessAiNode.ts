@@ -148,7 +148,11 @@ export const ProcessAiNode = {
           context.orientacao_plano ||
             "Nenhuma orientação específica informada para este plano.",
         )
-        .replace("{{exames_candidatos}}", context.examesCandidatosTexto ?? ""),
+        .replace("{{exames_candidatos}}", context.examesCandidatosTexto ?? "")
+        .replace(
+          "{{unidades_disponiveis}}",
+          context.unidadesDisponiveisTexto ?? "",
+        ),
     };
 
     const messages = [

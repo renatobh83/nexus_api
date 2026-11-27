@@ -3,7 +3,7 @@ import { SessaoPacienteService } from "../../../../integrations/genesis/services
 import { generateRegistrationLink } from "../../../../integrations/genesis/Helpers/generateRegistrationLink.js";
 import { redis } from "../../../../config/redis.js";
 
-const USAR_CACHE_LOGIN_DEV =
+export const USAR_CACHE_LOGIN_DEV =
   process.env.NODE_ENV !== "production" &&
   process.env.CACHE_LOGIN_DEV !== "false";
 
@@ -24,11 +24,10 @@ function extrairTelefone(context: any): string {
   return String(bruto).split("@")[0].replace(/\D/g, "");
 }
 
-function getChaveCacheLogin(context: any): string | null {
+export function getChaveCacheLogin(context: any): string | null {
   const telefone = extrairTelefone(context);
   if (!telefone) return null;
-  const baseKey =
-    context?.empresaId ?? context?.clinicaId ?? context?.baseId ?? "default";
+  const baseKey = context?.ticket.id ?? "default";
   return `dev:login:${baseKey}:${telefone}`;
 }
 
@@ -44,7 +43,7 @@ function getError(response: any): string | null {
 
 export async function validarCadastro(context: any) {
   const chaveCache = getChaveCacheLogin(context);
-  console.log(chaveCache);
+
   // 1. Em dev, tenta reaproveitar os dados validados pelo número do ticket
   if (USAR_CACHE_LOGIN_DEV && chaveCache) {
     try {
@@ -72,6 +71,7 @@ export async function validarCadastro(context: any) {
       // Se falhar leitura/parse do cache em dev, segue para validação normal
     }
   }
+  console.log("Sem Cache");
   const dados = context.dados_identificacao ?? {};
   const cpf = normalizarCpf(dados.cpf ?? "");
   const senha = normalizarSenha(dados.senha ?? "");
