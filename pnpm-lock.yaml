@@ -56,8 +56,8 @@ importers:
         specifier: ^7.9.1
         version: 7.9.1(prisma@7.9.1(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@7.0.2))(typescript@7.0.2)
       '@wppconnect-team/wppconnect':
-        specifier: ^2.4.7
-        version: 2.4.7(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)
+        specifier: ^2.4.8
+        version: 2.4.8(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -1120,11 +1120,11 @@ packages:
   '@visx/vendor@4.0.0-alpha.0':
     resolution: {integrity: sha512-6I+MuqXBcv9jnlcVowHoHKSdk9gXTWkHLKyqBwRWg7LY6A3Ei8SHfubpqGV5rBUSppxMq2RszPJUS6w+H0YgmQ==}
 
-  '@wppconnect-team/wppconnect@2.4.7':
-    resolution: {integrity: sha512-LZvDGoyCo6b4LnT9l5iWpVvx8zUzj/1rgBfW2BKWltC+TN4eZduEVCPm+5EckZS+QFPzUZf5EeFU1D0Zl5Pd4Q==}
+  '@wppconnect-team/wppconnect@2.4.8':
+    resolution: {integrity: sha512-NSIvX6ZKBsCgRXt6Grm1KDqPtPbF+mtIu8yfEMb3HkCqdkixggrFox7z2DjdBn8YWa/sVW3B4/IjQt/rBUapKg==}
 
-  '@wppconnect/wa-js@4.8.5':
-    resolution: {integrity: sha512-donWclArStdlreJGo0fbtlILwBeI9H7PIwFBsa//g9zh1KIn/rUQuHQPYW9aghorkQVSevn69imrFjprLUOmGg==}
+  '@wppconnect/wa-js@4.8.6':
+    resolution: {integrity: sha512-A9DVHdUPBjt+2jdvmeL2Svc4hivZ7pbCtOmWLhINLya+Z4PGipKtcJX3eI9Mja9kq/G7oaYtNRMxvayIGkxz9g==}
     engines: {whatsapp-web: '>=2.3000.1038792969-alpha'}
 
   '@wppconnect/wa-version@1.5.5248':
@@ -3858,9 +3858,9 @@ snapshots:
       d3-time-format: 4.1.0
       internmap: 2.0.3
 
-  '@wppconnect-team/wppconnect@2.4.7(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)':
+  '@wppconnect-team/wppconnect@2.4.8(@types/node@26.6.6)(puppeteer-core@25.19.0(yauzl@2.10.0))(yauzl@2.10.0)':
     dependencies:
-      '@wppconnect/wa-js': 4.8.5
+      '@wppconnect/wa-js': 4.8.6
       '@wppconnect/wa-version': 1.5.5248
       atob: 2.1.2
       axios: 1.21.1
@@ -3903,7 +3903,7 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wppconnect/wa-js@4.8.5': {}
+  '@wppconnect/wa-js@4.8.6': {}
 
   '@wppconnect/wa-version@1.5.5248':
     dependencies:
