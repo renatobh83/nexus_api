@@ -15,14 +15,7 @@ export class TicketsRepository {
 
   async findAll(where?: Prisma.TicketWhereInput) {
     return await this.database.ticket.findMany({
-      where,
-      include: {
-        messages: {
-          orderBy: {
-            createdAt: "desc", // ou id: "asc"
-          },
-        },
-      },
+      where
     });
   }
   async findTicket(where: Prisma.TicketWhereInput) {
