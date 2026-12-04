@@ -48,7 +48,8 @@
     "socket.io": "^4.8.4",
     "teleproto": "1.233.0",
     "uuid": "^14.0.3",
-    "xss": "^1.0.17"
+    "xss": "^1.0.17",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",

@@ -15,7 +15,7 @@ export class TicketsRepository {
 
   async findAll(where?: Prisma.TicketWhereInput) {
     return await this.database.ticket.findMany({
-      where
+      where,
     });
   }
   async findTicket(where: Prisma.TicketWhereInput) {

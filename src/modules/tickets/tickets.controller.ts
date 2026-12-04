@@ -1,6 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { TicketService } from "./tickets.service.js";
+import { z } from "zod";
+
 import {
   canAccessTicket,
   getAuthenticatedSubject,
@@ -25,20 +27,32 @@ type TicketUpdateBody = { id?: unknown; status?: unknown };
 export async function ticketController(fastify: FastifyInstance) {
   fastify.get("/", async (request: FastifyRequest, reply: FastifyReply) => {
     const claims = request.user;
+    const { status, includeClosed } = request.query as {
+      status?: string;
+      includeClosed?: string;
+    };
+    let statusArray: string[] | undefined;
 
-    if (isAdministrator(claims)) {
-      const tickets = await service.listTickets();
-      return reply.status(200).send(tickets);
+    if (typeof status === "string" && status.trim() !== "") {
+      statusArray = status
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
-
+    // monta o where só com o que veio
+    const where: Prisma.TicketWhereInput = {};
+    if (statusArray && statusArray.length > 0) {
+      where.status = { in: statusArray };
+    } else if (includeClosed !== "true") {
+      where.status = { not: "closed" };
+    }
     const subject = getAuthenticatedSubject(claims);
-    if (!subject) {
-      return reply.status(401).send({ message: "Invalid authenticated user" });
+
+    if (!isAdministrator(claims)) {
+      where.OR = [{ userId: subject }, { userId: null }];
     }
 
-    const tickets = await service.listTickets({
-      OR: [{ status: "pending" }, { userId: subject }],
-    });
+    const tickets = await service.listTickets(where);
 
     return reply.status(200).send(tickets);
   });
@@ -152,7 +166,9 @@ export async function ticketController(fastify: FastifyInstance) {
 
       if (parsedBody.status !== "pending") {
         if (!assignedUserId) {
-          return reply.status(401).send({ message: "Invalid authenticated user" });
+          return reply
+            .status(401)
+            .send({ message: "Invalid authenticated user" });
         }
 
         dataForUpdate.user = {

@@ -648,7 +648,10 @@ async function initApp() {
       onMounted(async () => {
         if (!checkAuthentication()) return;
         initSocket();
-        const initialLoads = [tickets.loadTickets(), channels.loadChannels()];
+        const initialLoads = [
+          tickets.loadTickets(false),
+          channels.loadChannels(),
+        ];
 
         // Usuários comuns não possuem acesso às rotas administrativas. Não
         // iniciar esses fetches evita erros 403 no console e requisições inúteis.

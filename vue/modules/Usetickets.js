@@ -11,13 +11,15 @@ function useTickets({
   channels,
   sidebarOpen,
 }) {
-  const { ref, computed, nextTick } = Vue;
+  const { ref, computed, nextTick, watch } = Vue;
 
   // --- Estado ---
   const allTickets = ref([]);
   const currentTicket = ref(null);
   const searchTerm = ref("");
   const showOnlyClosed = ref(false);
+  const loadingClosed = ref(false);
+  const closedLoaded = ref(false); // evita refetch
   const loadingTickets = ref(false);
   const buscarPalavras = ref("");
   const updatedTickets = ref({});
@@ -219,12 +221,20 @@ function useTickets({
   /**
    * Carrega todos os tickets da API.
    */
-  const loadTickets = async () => {
+  const loadTickets = async (includeClosed) => {
     loadingTickets.value = true;
+    const params = new URLSearchParams();
+
+    if (!includeClosed) params.append("status", "pending,open");
+    if (includeClosed) params.append("includeClosed", includeClosed);
+    const qs = params.toString();
     try {
-      const res = await fetch(`${URL_BASE}/api/v1/tickets`, {
-        headers: { Authorization: `Bearer ${token.value}` },
-      });
+      const res = await fetch(
+        `${URL_BASE}/api/v1/tickets${qs ? `?${qs}` : ""}`,
+        {
+          headers: { Authorization: `Bearer ${token.value}` },
+        },
+      );
       const data = await res.json();
 
       allTickets.value = (data.tickets || data || []).sort(
@@ -681,7 +691,21 @@ function useTickets({
     if (type.includes("audio")) return "🎵";
     return "📎";
   };
-
+  watch(showOnlyClosed, async (onlyClosed) => {
+    if (!onlyClosed) return; // voltou pra abertos: já estão em memória
+    if (closedLoaded.value) return; // já buscou antes
+    loadingClosed.value = true;
+    try {
+      const closed = await loadTickets(true);
+      // merge por id, sem duplicar
+      const map = new Map(allTickets.value.map((t) => [t.id, t]));
+      for (const t of closed) map.set(t.id, t);
+      allTickets.value = [...map.values()];
+      closedLoaded.value = true;
+    } finally {
+      loadingClosed.value = false;
+    }
+  });
   return {
     // Estado
     allTickets,
