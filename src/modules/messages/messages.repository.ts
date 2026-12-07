@@ -12,8 +12,8 @@ export interface MessagePagination {
   skip?: number;
 }
 
-const DEFAULT_MESSAGE_LIMIT = 40;
-const MAX_MESSAGE_LIMIT = 100;
+const DEFAULT_MESSAGE_LIMIT = 10;
+const MAX_MESSAGE_LIMIT = 50;
 
 const messageInclude = {
   ticket: {
