@@ -33,7 +33,7 @@ function useTickets({
   const tempMessages = ref([]);
   let messageRequestVersion = 0;
 
-  const MESSAGE_PAGE_SIZE = 40;
+  const MESSAGE_PAGE_SIZE = 10;
   const assinarMensagem = ref(false);
 
   const fileInput = ref(null);
