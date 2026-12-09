@@ -3,8 +3,7 @@
   <!-- Sidebar -->
   <div class="sidebar" :class="{ open: sidebarOpen }">
     <div class="sidebar-header">
-      <h2>💬 Tickets</h2>
-      <p>Selecione uma conversa</p>
+      <p>💬 Selecione uma conversa</p>
     </div>
     <div class="search-box">
       <input type="text" v-model="searchTerm" name="search-box" placeholder="🔍 Buscar ticket..."
@@ -27,7 +26,8 @@
         <div class="vscroll-window" :style="{ transform: `translateY(${virtualScrollOffset}px)` }">
           <div class="tickets-list">
             <div v-if="loadingTickets" class="loading-state">
-              <div class="spinner"></div>Carregando...
+              <div class="spinner"></div>
+              <span style="margin-left: 7px;">Carregando...</span>
             </div>
             <template v-if="!loadingTickets">
               <div v-if="visibleTickets.length === 0" class="empty-state">📭 Nenhum ticket</div>
@@ -72,7 +72,8 @@
     <div class="messages-area" ref="messageAreaRef" id="messages-area" @scroll="handleMessagesScroll">
       <div v-if="loadingMoreMessages" class="loading-state">Carregando mensagens anteriores...</div>
       <div v-if="loadingMessages" class="loading-state">
-        <div class="spinner"></div>Carregando...
+        <div class="spinner"></div>
+        <span style="margin-left: 7px;">Carregando...</span>
       </div>
 
       <div v-else-if="currentMessages.length === 0" class="empty-state">💬 Nenhuma mensagem ainda</div>

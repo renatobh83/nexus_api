@@ -6,6 +6,7 @@
 
   <div v-if="loadingCompanies" class="loading-state">
     <div class="spinner"></div>
+    <span style="margin-left: 7px;">Carregando...</span>
   </div>
   <div v-else-if="companies.length === 0" class="empty-state">📭 Nenhuma empresa cadastrada</div>
   <table v-else class="users-table companies-table">

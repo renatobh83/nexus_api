@@ -5,6 +5,7 @@
   </div>
   <div v-if="loadingChannels" class="loading-state">
     <div class="spinner"></div>
+    <span style="margin-left: 7px;">Carregando...</span>
   </div>
   <div v-else-if="channels.length === 0" class="empty-state">📭 Nenhum canal</div>
   <div class="channels-grid">
