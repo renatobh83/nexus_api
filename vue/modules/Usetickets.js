@@ -235,14 +235,42 @@ function useTickets({
           headers: { Authorization: `Bearer ${token.value}` },
         },
       );
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`fetchTickets ${res.status}: ${text}`);
+      }
       const data = await res.json();
+      // garante array de forma segura
+      const list = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.tickets)
+          ? data.tickets
+          : [];
 
-      allTickets.value = (data.tickets || data || []).sort(
+      if (!Array.isArray(data) && !Array.isArray(data?.tickets)) {
+        console.error("Resposta inesperada:", data);
+      }
+
+      // ordena e atualiza
+      const sorted = [...list].sort(
         (a, b) => (b.lastMessageAt || 0) - (a.lastMessageAt || 0),
       );
+
+      // se for "só closed", mergeia; senão substitui
+      if (includeClosed) {
+        const map = new Map(allTickets.value.map((t) => [t.id, t]));
+        for (const t of sorted) map.set(t.id, t);
+        allTickets.value = [...map.values()];
+        closedLoaded.value = true;
+      } else {
+        allTickets.value = sorted;
+      }
+
+      return sorted; // agora sempre retorna array
     } catch (e) {
-      allTickets.value = [];
-      console.log("Erro ao carregar tickets:", e);
+      console.error("Erro ao carregar tickets:", e);
+      if (!includeClosed) allTickets.value = []; // não zera se falhou ao buscar closed
+      return []; // sempre array
     } finally {
       loadingTickets.value = false;
     }
@@ -697,7 +725,12 @@ function useTickets({
     loadingClosed.value = true;
     try {
       const closed = await loadTickets(true);
-      // merge por id, sem duplicar
+
+      if (!Array.isArray(closed)) {
+        console.error("closed não é array:", closed);
+        return;
+      }
+
       const map = new Map(allTickets.value.map((t) => [t.id, t]));
       for (const t of closed) map.set(t.id, t);
       allTickets.value = [...map.values()];
