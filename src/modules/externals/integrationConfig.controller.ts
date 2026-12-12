@@ -73,13 +73,14 @@ export async function integrationController(fastify: FastifyInstance) {
       const { channelId, clientId, integrationName } = request.params as any;
       const body = request.body as any;
 
-      await checkIntegration({
+      const data = await checkIntegration({
         channelId,
         clientId,
         integrationName,
         ...body,
       });
-      reply.status(200).send({ success: true });
+        
+      reply.status(200).send({ success: true});
     },
   );
   fastify.post<{

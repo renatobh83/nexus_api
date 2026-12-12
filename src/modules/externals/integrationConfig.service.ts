@@ -4,7 +4,7 @@ import { decrypt, encrypt } from "../../utils/encryption.js";
 import { AppError } from "../../utils/AppError.js";
 import { buildAlertMessage } from "../../utils/marketAlertMessage.js";
 import { getWbot } from "../../providers/whatsapp-web/wpp-web/Wpp-web.js";
-import { resolveContato } from "../../integrations/genesis/services/scheduling_api/index.js";
+
 import {
   BoletimNoticiasNotification,
   ExternalNotificationBody,
@@ -13,6 +13,7 @@ import {
   NotificationResult,
 } from "./integrationConfig.types.js";
 import { formatarMensagemBoletim } from "../../utils/formatarMessagemBoletim.js";
+import { resolveContato } from "../../workers/sendMessageQueueWorker.js";
 
 // ─── Tipos base do Prisma ─────────────────────────────────────────────────────
 

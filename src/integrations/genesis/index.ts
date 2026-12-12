@@ -1,15 +1,33 @@
 import { schedulingApi } from "./services/scheduling_api/index.js";
 
 export const checkBot = async (input: any, config: any) => {
-  const { contatos } = input;
-  const payload = ProcessBodyData(contatos[0].notificacao);
+  
+  const contatos = Array.isArray(input.contatos) ? input.contatos : [];
+  if (!contatos.length) throw new Error("Nenhum contato para enviar");
+  const { contatos: _omit, ...restInput } = input;
 
-  if (payload.bot === "agenda") {
-    schedulingApi(input, payload, config);
+  const resultado = { enfileirados: 0, ignorados: 0, erros: 0 };
+  let ordem = 0;
+
+  for (const contato of contatos) {
+  try {
+    const payload = ProcessBodyData(contato.notificacao);
+    if (payload.bot === "agenda") {
+      await schedulingApi(restInput, contato, payload, config, ordem++);
+      resultado.enfileirados++;
+    } else {
+      resultado.ignorados++;                         // outros bots
+    }
+  } catch (err) {
+    resultado.erros++;
+    console.error("Falha ao enfileirar contato", contato?.idExterno, err);
   }
+}
+
+  return resultado;
 };
 
-const ProcessBodyData = (body: string): any => {
+export const ProcessBodyData = (body: string): any => {
   const parsed = JSON.parse(body);
 
   parsed.dados_agendamentos = parsed.dados_agendamentos

@@ -4,6 +4,7 @@ const LOCAL_DEVELOPMENT_ORIGINS = [
   "http://localhost:51333",
   "http://127.0.0.1:3000",
   "http://127.0.0.1:5173",
+  "http://192.168.18.144:8080"
 ];
 
 function normalizeOrigin(value: string): string | undefined {
@@ -42,7 +43,7 @@ export function getAllowedCorsOrigins(): string[] {
 
   const defaultOrigins =
     process.env.NODE_ENV === "development" ? LOCAL_DEVELOPMENT_ORIGINS : [];
-
+  
   return [...new Set([...defaultOrigins, ...configuredOrigins])];
 }
 

@@ -89,7 +89,9 @@ export const checkIntegration = async (input: ICheckIntegration) => {
     }
 
     if (input.integrationName === "scheduling_api") {
-      await checkBot(input, config);
+
+      return await checkBot(input, config);
+
     } else {
       return;
     }
