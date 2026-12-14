@@ -13,6 +13,7 @@ export function hasFlowPermission(
   claims: AuthClaims | undefined,
   permission: string,
 ): boolean {
+  console.log(claims)
   if (
     !claims ||
     claims.service !== "flow-executor" ||
