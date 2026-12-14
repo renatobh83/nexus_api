@@ -105,7 +105,7 @@ export async function ticketController(fastify: FastifyInstance) {
       if (!ticketId || !status) {
         return reply.status(400).send({ message: "Invalid ticket update" });
       }
-
+      console.log(request.user)
       const currentTicket = await service.findTickeWhitoutMessage({
         id: ticketId,
       });
