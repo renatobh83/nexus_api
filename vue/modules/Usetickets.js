@@ -134,6 +134,7 @@ function useTickets({
         const isOwnOrPending =
           ticket.status === "pending" ||
           ticket.userId === currentUser.value?.id ||
+          ticket.isGroup === true ||
           currentUser.value.role === "administrador";
 
         const matchesSearch = (ticket.owner || ticket.name || "")

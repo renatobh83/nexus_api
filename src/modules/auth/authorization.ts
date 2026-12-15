@@ -3,6 +3,7 @@ import { AuthClaims, getClaimRole, getClaimSubject } from "./jwt.js";
 export interface TicketAccessRecord {
   userId?: string | number | null;
   status?: string | null;
+  isGroup?: boolean
 }
 
 export function hasRole(claims: AuthClaims | undefined, role: string): boolean {
@@ -27,6 +28,7 @@ export function canAccessTicket(
   // Tickets pendentes pertencem à fila de atendimento e podem ser vistos
   // por atendentes autenticados.
   if (ticket.status === "pending") return true;
+  if(ticket.isGroup === true) return true
 
   const subject = getClaimSubject(claims);
   return Boolean(
