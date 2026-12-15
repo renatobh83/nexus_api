@@ -49,7 +49,7 @@ export async function ticketController(fastify: FastifyInstance) {
     const subject = getAuthenticatedSubject(claims);
 
     if (!isAdministrator(claims)) {
-      where.OR = [{ userId: subject }, { userId: null }];
+      where.OR = [{ userId: subject }, { userId: null },  { isGroup: true }];
     }
 
     const tickets = await service.listTickets(where);
