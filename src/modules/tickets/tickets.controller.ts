@@ -49,30 +49,14 @@ export async function ticketController(fastify: FastifyInstance) {
     const subject = getAuthenticatedSubject(claims);
 
     if (isAdministrator(claims)) {
-    // admin: mantém a lógica de status atual
-    if (statusArray?.length) {
-      where.status = { in: statusArray };
-    } else if (includeClosed !== "true") {
-      where.status = { not: "closed" };
-    }
-  } else {
-    // não-admin: cada ramo carrega seu próprio filtro de status
-    const statusFilter =
-      statusArray?.length
-        ? { status: { in: statusArray } }
-        : includeClosed !== "true"
-          ? { status: { not: "closed" } }
-          : {};
-
-    where.OR = [
-      // meus tickets → respeitam includeClosed
-      { userId: subject, ...statusFilter },
-      // sem dono → respeitam includeClosed
-      { userId: null, ...statusFilter },
-      // grupo → sempre visível (ou com filtro próprio, se preferir)
-      { isGroup: true },
-    ];
-  }
+        where.isBot = true; // ou o filtro de bot que o admin usa
+      } else {
+        where.OR = [
+          { userId: subject },
+          { userId: null },
+          { isGroup: true },
+        ];
+      }
     const tickets = await service.listTickets(where);
 
     return reply.status(200).send(tickets);
