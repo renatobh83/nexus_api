@@ -27,6 +27,7 @@ export class TicketsRepository {
         channelId: true,
         contato: true,
         socketId: true,
+        isGroup: true,
         userId: true,
         channel: {
           select: {

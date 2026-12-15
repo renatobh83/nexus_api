@@ -79,6 +79,7 @@ export async function messagesController(fastify: FastifyInstance) {
       if (!ticket) {
         throw new Error("TICKET_NO_FOUND");
       }
+      
 
       if (!canAccessTicket(request.user, ticket)) {
         return reply.status(403).send({ message: "Insufficient permissions" });

@@ -28,7 +28,7 @@ export function canAccessTicket(
   // Tickets pendentes pertencem à fila de atendimento e podem ser vistos
   // por atendentes autenticados.
   if (ticket.status === "pending") return true;
-  if(ticket.isGroup === true) return true
+  if (ticket.isGroup === true) return true
 
   const subject = getClaimSubject(claims);
   return Boolean(
