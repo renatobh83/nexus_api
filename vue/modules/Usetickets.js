@@ -38,6 +38,87 @@ function useTickets({
 
   const fileInput = ref(null);
   const selectedFiles = ref([]);
+  
+  const isDraggingOver = ref(false);
+let dragCounter = 0;
+
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+
+const addFiles = (fileList) => {
+  if (!currentTicket.value || !fileList?.length) return;
+
+  for (const file of Array.from(fileList)) {
+    if (file.size > MAX_FILE_SIZE) {
+      alert(`O arquivo "${file.name}" excede o limite de 25 MB.`);
+      continue;
+    }
+
+    const mimeType = file.type || "application/octet-stream";
+    const fileName = file.name || `anexo_${Date.now()}.png`;
+
+    selectedFiles.value.push({
+      file,
+      name: fileName,
+      size: file.size,
+      type: mimeType,
+      preview: mimeType.startsWith("image/")
+        ? URL.createObjectURL(file)
+        : null,
+      caption: "",
+    });
+  }
+};
+
+const handleFileSelect = (event) => {
+  addFiles(event.target.files);
+  event.target.value = "";
+};
+
+const handlePaste = (event) => {
+  if (!currentTicket.value) return;
+
+  const items = event.clipboardData?.items;
+  if (!items?.length) return;
+
+  const pastedFiles = [];
+  for (const item of items) {
+    if (item.kind === "file") {
+      const file = item.getAsFile();
+      if (file) pastedFiles.push(file);
+    }
+  }
+
+  if (pastedFiles.length) {
+    event.preventDefault();
+    addFiles(pastedFiles);
+  }
+};
+
+const onDragEnter = (event) => {
+  if (!currentTicket.value) return;
+  if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+
+  dragCounter += 1;
+  isDraggingOver.value = true;
+};
+
+const onDragOver = (event) => {
+  if (!currentTicket.value) return;
+  if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+};
+
+const onDragLeave = () => {
+  dragCounter = Math.max(0, dragCounter - 1);
+  if (dragCounter === 0) isDraggingOver.value = false;
+};
+
+const onDrop = (event) => {
+  dragCounter = 0;
+  isDraggingOver.value = false;
+
+  if (!currentTicket.value) return;
+  addFiles(event.dataTransfer?.files);
+};
 
   // --- Computed ---
 
@@ -527,30 +608,30 @@ function useTickets({
     fileInput.value?.click();
   };
 
-  /**
-   * Processa os arquivos selecionados (valida tamanho, gera preview).
-   * @param {Event} event
-   */
-  const handleFileSelect = (event) => {
-    const files = Array.from(event.target.files);
-    for (const file of files) {
-      if (file.size > 25 * 1024 * 1024) {
-        alert(`O arquivo "${file.name}" excede o limite de 25 MB.`);
-        continue;
-      }
-      selectedFiles.value.push({
-        file,
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        preview: file.type.startsWith("image/")
-          ? URL.createObjectURL(file)
-          : null,
-        caption: "",
-      });
-    }
-    event.target.value = "";
-  };
+  // /**
+  //  * Processa os arquivos selecionados (valida tamanho, gera preview).
+  //  * @param {Event} event
+  //  */
+  // const handleFileSelect = (event) => {
+  //   const files = Array.from(event.target.files);
+  //   for (const file of files) {
+  //     if (file.size > 25 * 1024 * 1024) {
+  //       alert(`O arquivo "${file.name}" excede o limite de 25 MB.`);
+  //       continue;
+  //     }
+  //     selectedFiles.value.push({
+  //       file,
+  //       name: file.name,
+  //       size: file.size,
+  //       type: file.type,
+  //       preview: file.type.startsWith("image/")
+  //         ? URL.createObjectURL(file)
+  //         : null,
+  //       caption: "",
+  //     });
+  //   }
+  //   event.target.value = "";
+  // };
 
   /**
    * Remove um arquivo da fila de envio.
@@ -777,6 +858,12 @@ function useTickets({
     updateSearchTerm,
     triggerFileInput,
     handleFileSelect,
+    handlePaste,
+    isDraggingOver,
+    onDragEnter,
+    onDragOver,
+    onDragLeave,
+    onDrop,
     removeFile,
     sendMessage,
     sendFiles,

@@ -61,7 +61,20 @@
   </div>
 
   <!-- Área de chat -->
-  <div class="chat-container" id="chat-container">
+  <div class="chat-container" id="chat-container"
+    :class="{ 'drag-over': isDraggingOver }"
+    @dragenter.prevent="onDragEnter"
+    @dragover.prevent="onDragOver"
+    @dragleave.prevent="onDragLeave"
+    @drop.prevent="onDrop">
+
+    <!-- Overlay visual de Drag & Drop
+    <div v-if="isDraggingOver" class="drop-overlay">
+      <div class="drop-overlay-content">
+        <span>📎</span>
+        <p>Solte os arquivos aqui para anexar</p>
+      </div>
+    </div> -->
     <div class="chat-header">
       <div>
         <h2>{{ currentTicket ? `Ticket #${currentTicket.id}` : 'Ticket #' }}</h2>
@@ -145,7 +158,7 @@
 
     <!-- Footer / Input de mensagem -->
     <div class="chat-footer">
-      <div class="switch-footer">
+     <div class="switch-footer">
         <label>
           <input type="checkbox" v-model="assinarMensagem">
           <span class="slider-footer"></span>
@@ -155,6 +168,7 @@
       <input type="file" ref="fileInput" style="display:none" multiple @change="handleFileSelect">
       <textarea id="message-input" class="message-input" v-model="newMessageText"
         :disabled="!currentTicket || selectedFiles.length" placeholder="Digite uma mensagem..."
+        @paste="handlePaste"
         @keypress.enter.prevent="sendMessage"></textarea>
       <button class="send-btn" :disabled="!currentTicket || !newMessageText.trim()" @click="sendMessage">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

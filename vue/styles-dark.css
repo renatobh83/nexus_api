@@ -1531,6 +1531,46 @@ input:checked + .slider-footer:before {
   background: #1976d2;
 }
 
+
+
+.chat-container {
+  position: relative;
+}
+
+.chat-container.drag-over .drop-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(18, 27, 34, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.drop-overlay-content {
+  border: 2px dashed #25d366;
+  border-radius: 12px;
+  padding: 28px 36px;
+  color: #fff;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.drop-overlay-content span {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
 /* ── Configurações ── */
 .config-container {
   display: flex;
