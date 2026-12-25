@@ -169,8 +169,11 @@ export class ExternalApiClient {
               operation,
             ),
           ),
-        ) as Array<{ ds_token?: unknown }>;
-        const receivedToken = data?.[0]?.ds_token;
+        ) as {token:{
+          bearer: string
+        }};
+        console.log(data)
+        const receivedToken = data?.token.bearer;
         if (typeof receivedToken !== "string" || receivedToken.length === 0) {
           throw new Error("Login falhou: resposta sem token válido");
         }
