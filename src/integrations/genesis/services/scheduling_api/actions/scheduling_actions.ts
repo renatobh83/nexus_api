@@ -63,7 +63,7 @@ async function CancelarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
   return client.post(
     "/atendimento/call-center/action/cancelar",
-    { cd_atendimento: cdAtendimento.toString() ,
+    { cd_atendimento: cdAtendimento.toString() ,cd_cancelamento: 1,
       ds_observacao: "Cancelado pelo paciente via WhatsApp" 
     },
   );
