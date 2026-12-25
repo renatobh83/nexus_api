@@ -148,6 +148,8 @@ export class ExternalApiClient {
             body: JSON.stringify({
               username: this.config.username,
               password: this.config.password,
+              refresh:"cookie", 
+              module:"clinux"
             }),
             signal,
           },
