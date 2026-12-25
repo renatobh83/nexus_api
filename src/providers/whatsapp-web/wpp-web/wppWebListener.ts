@@ -43,9 +43,10 @@ export const wbotWebListener = async (wbot: Session): Promise<void> => {
     console.log("Escultando evento onAnyMessage");
   }, 60000);
   wbot.onAnyMessage(async (message: Message) => {
-    if (isSyncing) {
-      return;
-    }
+    // if (isSyncing) {
+    //   return;
+    // }
+    console.log(message)
     // Ações de execução de adcionar no grupo
 
     if (

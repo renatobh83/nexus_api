@@ -12,8 +12,8 @@ export async function buscarCadastro(
   const url = "dwrisold/se1/doPacienteLogin";
 
   const body = new URLSearchParams();
-  body.append("id", documento.cpf);
-  body.append("pw", documento.senha);
+  body.append("nome", documento.cpf);
+  body.append("password", documento.senha);
 
   try {
     return await client.post(url, body, { formEncoded: true, stripSe1: true });

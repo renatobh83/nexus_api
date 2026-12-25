@@ -51,9 +51,10 @@ export function todosResultadosVazios(
 async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
   return client.post(
-    "doAgendaConfirmar",
-    { cd_atendimento: cdAtendimento.toString() },
-    { formEncoded: true },
+     "atendimento/call-center/exec/confirmar",
+     { cd_atendimento: cdAtendimento.toString() ,
+      ds_observacao: "Confirmado pelo paciente via WhatsApp" 
+    },
   );
 }
 
@@ -61,9 +62,10 @@ async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
 async function CancelarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
   return client.post(
-    "doAgendaCancelar",
-    { cd_atendimento: cdAtendimento.toString() },
-    { formEncoded: true },
+    "atendimento/call-center/exec/cancelar",
+    { cd_atendimento: cdAtendimento.toString() ,
+      ds_observacao: "Cancelado pelo paciente via WhatsApp" 
+    },
   );
 }
 // ── Envio de preparos ────────────────────────────────────────────────────────

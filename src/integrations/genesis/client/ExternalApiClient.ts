@@ -146,8 +146,8 @@ export class ExternalApiClient {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              id: this.config.username,
-              pw: this.config.password,
+              username: this.config.username,
+              password: this.config.password,
             }),
             signal,
           },

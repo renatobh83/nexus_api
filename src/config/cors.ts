@@ -3,6 +3,7 @@ const LOCAL_DEVELOPMENT_ORIGINS = [
   "http://localhost:5173",
   "http://localhost:51333",
   "http://127.0.0.1:3000",
+  "http://127.0.0.1:8080",
   "http://127.0.0.1:5173",
   "http://192.168.18.144:8080"
 ];
