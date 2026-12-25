@@ -141,7 +141,7 @@ export class ExternalApiClient {
       async (signal) => {
         const operation = "POST doFuncionarioLogin";
         const response = await fetch(
-          `${this.config.baseUrl}doFuncionarioLogin`,
+          `${this.config.baseUrl}auth/login`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
