@@ -230,7 +230,7 @@ export class ExternalApiClient {
         : undefined;
 
     const url = this.buildUrl(path, options?.stripSe1);
-
+    console.log(url)
     const result = await this.withTimeout(
       `${method} ${path}`,
       async (signal): Promise<T | UnauthorizedResult> => {
