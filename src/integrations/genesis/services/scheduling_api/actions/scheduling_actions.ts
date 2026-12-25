@@ -51,7 +51,7 @@ export function todosResultadosVazios(
 async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
   return client.post(
-     "/atendimento/call-center/exec/confirmar",
+     "atendimento/call-center/action/confirmar",
      { cd_atendimento: cdAtendimento.toString() ,
       ds_observacao: "Confirmado pelo paciente via WhatsApp" 
     },
@@ -62,7 +62,7 @@ async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
 async function CancelarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
   return client.post(
-    "/atendimento/call-center/exec/cancelar",
+    "/atendimento/call-center/action/cancelar",
     { cd_atendimento: cdAtendimento.toString() ,
       ds_observacao: "Cancelado pelo paciente via WhatsApp" 
     },
