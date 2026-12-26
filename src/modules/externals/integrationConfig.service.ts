@@ -14,6 +14,7 @@ import {
 } from "./integrationConfig.types.js";
 import { formatarMensagemBoletim } from "../../utils/formatarMessagemBoletim.js";
 import { resolveContato } from "../../workers/sendMessageQueueWorker.js";
+import { baixarImagem } from "../../utils/baixarImagens.js";
 
 // ─── Tipos base do Prisma ─────────────────────────────────────────────────────
 
@@ -758,11 +759,7 @@ export class IntegracaoService {
           error: "Contato não encontrado",
         };
       }
-      const res = await fetch(input.mensagem.imagem);
-      if (!res.ok)
-        throw new Error(`Falha ao baixar imagem (HTTP ${res.status})`);
-      const buffer = Buffer.from(await res.arrayBuffer());
-      const mime = res.headers.get("content-type") ?? "image/jpeg";
+      const { buffer, mime } = await baixarImagem(input.mensagem.imagem);
 
       const sentMessage = await wbot.sendImageFromBase64(
         contato,
