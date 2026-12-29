@@ -75,7 +75,6 @@ export async function enviarPreparos(
   const config = metadata?.config;
   const contatoSend = ticket.contato;
   const preparos = (procedimentos as any[]).map((i) => {
-    console.log(i);
     const client = getExternalApiClient(config);
     return client.post(
       "/se1/doProcedimentoPreparo",
@@ -84,7 +83,6 @@ export async function enviarPreparos(
     );
   });
   const resultados = await Promise.allSettled(preparos);
-  console.log(resultados);
 
   await wbot.sendText(contatoSend, MENSAGENS.CONFIRMADO_INTRO);
   // `find` em vez de flag booleana manual
