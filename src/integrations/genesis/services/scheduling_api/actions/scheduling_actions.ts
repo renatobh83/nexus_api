@@ -83,8 +83,8 @@ export async function enviarPreparos(
       { formEncoded: true },
     );
   });
-  console.log(preparos);
   const resultados = await Promise.allSettled(preparos);
+  console.log(resultados);
 
   await wbot.sendText(contatoSend, MENSAGENS.CONFIRMADO_INTRO);
   // `find` em vez de flag booleana manual
