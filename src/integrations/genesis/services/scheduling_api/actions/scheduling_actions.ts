@@ -75,6 +75,7 @@ export async function enviarPreparos(
   const config = metadata?.config;
   const contatoSend = ticket.contato;
   const preparos = (procedimentos as any[]).map((i) => {
+    console.log(i);
     const client = getExternalApiClient(config);
     return client.post(
       "/se1/doProcedimentoPreparo",
@@ -82,44 +83,41 @@ export async function enviarPreparos(
       { formEncoded: true },
     );
   });
-  try {
-    const resultados = await Promise.allSettled(preparos);
+  console.log(preparos);
+  const resultados = await Promise.allSettled(preparos);
 
-    await wbot.sendText(contatoSend, MENSAGENS.CONFIRMADO_INTRO);
-    // `find` em vez de flag booleana manual
-    const temSemPreparo = resultados
-      .filter((r): r is PromiseFulfilledResult<any> => r.status === "fulfilled")
-      .some((r) => r.value === null);
+  await wbot.sendText(contatoSend, MENSAGENS.CONFIRMADO_INTRO);
+  // `find` em vez de flag booleana manual
+  const temSemPreparo = resultados
+    .filter((r): r is PromiseFulfilledResult<any> => r.status === "fulfilled")
+    .some((r) => r.value === null);
 
-    if (temSemPreparo) {
-      await wbot.sendText(contatoSend, MENSAGENS.SEM_PREPARO);
-    }
-    for (const resultado of resultados) {
-      // 1. Verifica se a Promise foi cumprida
-      if (resultado.status === "fulfilled") {
-        const listaResultados = resultado.value as ResultadoExame[];
-        // 2. Acessa o primeiro item do array (conforme seu exemplo)
-        const dados = listaResultados && listaResultados[0];
+  if (temSemPreparo) {
+    await wbot.sendText(contatoSend, MENSAGENS.SEM_PREPARO);
+  }
+  for (const resultado of resultados) {
+    // 1. Verifica se a Promise foi cumprida
+    if (resultado.status === "fulfilled") {
+      const listaResultados = resultado.value as ResultadoExame[];
+      // 2. Acessa o primeiro item do array (conforme seu exemplo)
+      const dados = listaResultados && listaResultados[0];
 
-        // 3. Extrai o conteúdo do preparo
-        const preparoBase64 = dados?.bb_preparo;
+      // 3. Extrai o conteúdo do preparo
+      const preparoBase64 = dados?.bb_preparo;
 
-        // 4. Valida se o preparo existe e é significativo
-        if (preparoBase64 && isBase64Meaningful(preparoBase64)) {
-          await wbot.sendFile(
-            contatoSend,
-            `data:text/html;base64,${preparoBase64}`,
-            {
-              filename: "Preparo do exame.html",
-              caption: "Segue o preparo do seu exame!",
-            },
-          );
-        } else {
-          await wbot.sendText(contatoSend, MENSAGENS.SEM_PREPARO);
-        }
+      // 4. Valida se o preparo existe e é significativo
+      if (preparoBase64 && isBase64Meaningful(preparoBase64)) {
+        await wbot.sendFile(
+          contatoSend,
+          `data:text/html;base64,${preparoBase64}`,
+          {
+            filename: "Preparo do exame.html",
+            caption: "Segue o preparo do seu exame!",
+          },
+        );
+      } else {
+        await wbot.sendText(contatoSend, MENSAGENS.SEM_PREPARO);
       }
     }
-  } catch (error) {
-    console.log(error);
   }
 }
