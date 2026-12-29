@@ -2,8 +2,6 @@
 
 import { Ticket } from "@prisma/client";
 
-
-
 import { isBase64Meaningful, MENSAGENS } from "./scheduling_helpers.js";
 import { getExternalApiClient } from "../../../client/index.js";
 import { getWbot } from "../../../../../providers/whatsapp-web/wpp-web/Wpp-web.js";
@@ -50,23 +48,21 @@ export function todosResultadosVazios(
 // ── Confirmar exames ────────────────────────────────────────────────────────
 async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
-  return client.post(
-     "atendimento/call-center/action/confirmar",
-     { cd_atendimento: cdAtendimento.toString() ,
-      ds_observacao: "Confirmado pelo paciente via WhatsApp" 
-    },
-  );
+  console.log(cdAtendimento);
+  return client.post("atendimento/call-center/action/confirmar", {
+    cd_atendimento: cdAtendimento.toString(),
+    ds_observacao: "Confirmado pelo paciente via WhatsApp",
+  });
 }
 
 // ── Cancelar exames ────────────────────────────────────────────────────────
 async function CancelarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
-  return client.post(
-    "/atendimento/call-center/action/cancelar",
-    { cd_atendimento: cdAtendimento.toString() ,cd_cancelamento: 1,
-      ds_observacao: "Cancelado pelo paciente via WhatsApp" 
-    },
-  );
+  return client.post("/atendimento/call-center/action/cancelar", {
+    cd_atendimento: cdAtendimento.toString(),
+    cd_cancelamento: 1,
+    ds_observacao: "Cancelado pelo paciente via WhatsApp",
+  });
 }
 // ── Envio de preparos ────────────────────────────────────────────────────────
 
