@@ -48,7 +48,7 @@ export function todosResultadosVazios(
 // ── Confirmar exames ────────────────────────────────────────────────────────
 async function ConfirmarExameApi(cdAtendimento: number, integracao: any) {
   const client = getExternalApiClient(integracao);
-  console.log(cdAtendimento);
+
   return client.post("atendimento/call-center/action/confirmar", {
     cd_atendimento: cdAtendimento.toString(),
     ds_observacao: "Confirmado pelo paciente via WhatsApp",
@@ -77,7 +77,7 @@ export async function enviarPreparos(
   const preparos = (procedimentos as any[]).map((i) => {
     const client = getExternalApiClient(config);
     return client.post(
-      "doProcedimentoPreparo",
+      "/se1/doProcedimentoPreparo",
       { cd_procedimento: i.toString() },
       { formEncoded: true },
     );
